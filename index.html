@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 12 - Capstone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf9f5; --paper-2:#ffffff; --ink:#1a1a17; --ink-2:#4a4a42; --ink-3:#7a7a70;
+  --rule:#e3ded4; --rule-2:#d2cbbe;
+  --accent:#0f5e55; --accent-2:#0a4a43; --accent-soft:#e6f0ee;
+  --amber:#8a5a00; --amber-soft:#fdf3e0;
+  --violet:#54407f; --violet-soft:#efeaf8;
+  --rose:#8d3a46; --rose-soft:#fbecee;
+  --b1:#0f5e55; --b2:#c98a2e; --b3:#54407f; --b4:#8d3a46; --b5:#3a6b8c;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --serif:'Fraunces',Georgia,serif;
+  --shadow:0 1px 2px rgba(26,26,23,.05),0 8px 24px -12px rgba(26,26,23,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#15171a; --paper-2:#1c1f23; --ink:#eceae4; --ink-2:#b4b2aa; --ink-3:#85837c;
+    --rule:#2b2f34; --rule-2:#3a3f45;
+    --accent:#5fc0b2; --accent-2:#8ad6c9; --accent-soft:#16302d;
+    --amber:#e0a94a; --amber-soft:#2e2515;
+    --violet:#b39ae8; --violet-soft:#241e33;
+    --rose:#e095a0; --rose-soft:#2e1c20;
+    --b1:#5fc0b2; --b2:#e0a94a; --b3:#b39ae8; --b4:#e095a0; --b5:#79b3d6;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15171a; --paper-2:#1c1f23; --ink:#eceae4; --ink-2:#b4b2aa; --ink-3:#85837c;
+  --rule:#2b2f34; --rule-2:#3a3f45;
+  --accent:#5fc0b2; --accent-2:#8ad6c9; --accent-soft:#16302d;
+  --amber:#e0a94a; --amber-soft:#2e2515;
+  --violet:#b39ae8; --violet-soft:#241e33;
+  --rose:#e095a0; --rose-soft:#2e1c20;
+  --b1:#5fc0b2; --b2:#e0a94a; --b3:#b39ae8; --b4:#e095a0; --b5:#79b3d6;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- shell ---------- */
+.shell{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:230px 1fr;gap:48px}
+@media(max-width:940px){.shell{grid-template-columns:1fr;gap:0}}
+
+aside{
+  position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+  padding:40px 0 60px;border-right:1px solid var(--rule);
+  font-size:13.5px;line-height:1.45;
+}
+@media(max-width:940px){aside{display:none}}
+aside .tocHead{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+aside a{display:flex;gap:8px;align-items:baseline;justify-content:space-between;color:var(--ink-2);text-decoration:none;padding:5px 10px 5px 11px;border-left:2px solid transparent;margin-left:-1px}
+aside a:hover{color:var(--accent);background:var(--accent-soft)}
+aside a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+aside a .mins{flex:0 0 auto;color:var(--ink-3);font:500 11.5px var(--mono)}
+
+main{padding:40px 0 120px;min-width:0;max-width:760px}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px}
+.kicker{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.mast h1{
+  font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,5.4vw,3.3rem);
+  line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;
+}
+.mast .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-2)}
+.mast .meta b{color:var(--ink);font-weight:600}
+.pill{
+  display:inline-block;padding:3px 9px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);
+  font:600 12px var(--sans);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+}
+
+/* ---------- prose ---------- */
+h2{
+  font-family:var(--serif);font-weight:600;font-size:1.72rem;line-height:1.15;
+  letter-spacing:-.015em;margin:3.1rem 0 .3rem;padding-top:1.5rem;
+  border-top:1px solid var(--rule);
+}
+h2:first-of-type{border-top:0}
+h2 .secn{
+  display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px;
+}
+h3{font-family:var(--sans);font-weight:650;font-size:1.13rem;letter-spacing:-.005em;margin:2.1rem 0 .4rem}
+h4{font-family:var(--sans);font-weight:650;font-size:1rem;margin:1.5rem 0 .3rem;color:var(--ink-2)}
+p{margin:.85em 0}
+main>p:first-of-type{font-size:1.04em}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+strong{font-weight:650}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);display:block;margin:1.4rem 0;background:var(--paper-2)}
+code{font-family:var(--mono);font-size:.875em;background:var(--paper-2);border:1px solid var(--rule);border-radius:4px;padding:.1em .35em}
+pre{
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;
+  padding:16px 18px;overflow-x:auto;margin:1.4rem 0;box-shadow:var(--shadow);
+  max-width:100%;
+}
+#content{min-width:0}
+main>*,#content>*{min-width:0}
+pre code{background:none;border:0;padding:0;font-size:13.2px;line-height:1.6}
+
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14.6px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font:600 11.5px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:1.5px solid var(--rule-2);white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 4%,transparent)}
+td strong{color:var(--ink)}
+
+ul,ol{padding-left:1.3em;margin:.85em 0}
+li{margin:.3em 0}
+
+/* ---------- labels ---------- */
+.lbl{
+  margin:1.5rem 0;padding:13px 16px 13px 17px;border-radius:0 9px 9px 0;
+  border-left:3px solid var(--rule-2);background:var(--paper-2);font-size:15.5px;line-height:1.6;
+}
+.lbl .tag{
+  display:block;font:600 10.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;
+  margin-bottom:7px;
+}
+.lbl.instructor{border-left-color:var(--violet);background:var(--violet-soft)}
+.lbl.instructor .tag{color:var(--violet)}
+.lbl.ask{border-left-color:var(--accent);background:var(--accent-soft)}
+.lbl.ask .tag{color:var(--accent)}
+.lbl.important{border-left-color:var(--amber);background:var(--amber-soft)}
+.lbl.important .tag{color:var(--amber)}
+.lbl.doubt{border-left-color:var(--b5);background:color-mix(in srgb,var(--b5) 10%,transparent)}
+.lbl.doubt .tag{color:var(--b5)}
+.lbl.question{border-left-color:var(--rose);background:var(--rose-soft)}
+.lbl.question .tag{color:var(--rose)}
+.step{
+  display:flex;gap:13px;margin:.7rem 0;padding:11px 14px;background:var(--paper-2);
+  border:1px solid var(--rule);border-radius:9px;font-size:15.5px;
+}
+.step .n{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--paper-2);
+  display:grid;place-items:center;font:600 13px var(--mono);
+}
+:root[data-theme="dark"] .step .n,
+html:not([data-theme="light"]) .step .n{color:#0d1114}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .step .n{color:#fff}}
+.step .body{flex:1;min-width:0}
+
+/* ---------- quiz ---------- */
+.quiz{
+  margin:2.2rem 0;border:1px solid var(--rule-2);border-radius:13px;overflow:hidden;
+  background:var(--paper-2);box-shadow:var(--shadow);
+}
+.quiz .qhead{
+  display:flex;align-items:center;gap:10px;padding:13px 18px;
+  border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--accent) 7%,transparent);
+}
+.quiz .qnum{font:600 11px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.quiz .qbody{padding:16px 18px 18px}
+.quiz .qtext{font-weight:600;margin:0 0 14px;font-size:16.5px;line-height:1.5}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  padding:11px 14px;margin:7px 0;border:1px solid var(--rule);border-radius:9px;
+  background:var(--paper);color:var(--ink);font:400 15.5px/1.5 var(--sans);cursor:pointer;
+  transition:border-color .12s,background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt:disabled{cursor:default}
+.opt .k{
+  flex:0 0 auto;width:23px;height:23px;border-radius:5px;border:1px solid var(--rule-2);
+  display:grid;place-items:center;font:600 12.5px var(--mono);color:var(--ink-2);background:var(--paper-2);
+}
+.opt.right{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right .k{background:var(--accent);border-color:var(--accent);color:var(--paper-2)}
+.opt.wrong{border-color:var(--rose);background:var(--rose-soft)}
+.opt.wrong .k{background:var(--rose);border-color:var(--rose);color:var(--paper-2)}
+.verdict{margin:14px 0 0;padding:13px 15px;border-radius:9px;font-size:15px;line-height:1.6;display:none}
+.verdict.show{display:block}
+.verdict .vt{font-weight:650;display:block;margin-bottom:5px}
+.verdict.ok{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.verdict.no{background:var(--rose-soft);border-left:3px solid var(--rose)}
+
+/* ---------- visualizers ---------- */
+.viz{
+  margin:2.3rem 0;border:1px solid var(--rule-2);border-radius:13px;background:var(--paper-2);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.viz .vhead{padding:14px 18px 12px;border-bottom:1px solid var(--rule)}
+.viz .vk{font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--b2);margin-bottom:7px}
+.viz .vhead h4{margin:0;font-size:1.05rem;color:var(--ink);font-weight:650}
+.viz .vhead p{margin:5px 0 0;font-size:14px;color:var(--ink-2)}
+.viz .vbody{padding:17px 18px 20px}
+.ctl{display:grid;gap:14px;margin-bottom:17px}
+.ctl.two{grid-template-columns:1fr 1fr}
+.ctl.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){.ctl.two,.ctl.three{grid-template-columns:1fr}}
+.ctl label{display:block;font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.ctl label .v{float:right;text-transform:none;letter-spacing:0;font-family:var(--mono);color:var(--accent);font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--accent);height:22px}
+textarea,select,input[type=number]{
+  width:100%;font-family:var(--mono);font-size:13.5px;padding:9px 11px;
+  border:1px solid var(--rule-2);border-radius:8px;background:var(--paper);color:var(--ink);
+}
+textarea{resize:vertical;min-height:74px;line-height:1.55}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{
+  padding:6px 12px;border:1px solid var(--rule-2);border-radius:7px;background:var(--paper);
+  color:var(--ink-2);font:500 13px var(--sans);cursor:pointer;
+}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--paper-2);font-weight:600}
+
+.toks{display:flex;flex-wrap:wrap;gap:3px;padding:13px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;min-height:54px;align-content:flex-start}
+.tok{font-family:var(--mono);font-size:13px;padding:2px 5px;border-radius:4px;white-space:pre;border:1px solid transparent}
+.tok.c0{background:color-mix(in srgb,var(--b1) 17%,transparent);border-color:color-mix(in srgb,var(--b1) 35%,transparent)}
+.tok.c1{background:color-mix(in srgb,var(--b2) 17%,transparent);border-color:color-mix(in srgb,var(--b2) 35%,transparent)}
+.tok.c2{background:color-mix(in srgb,var(--b3) 17%,transparent);border-color:color-mix(in srgb,var(--b3) 35%,transparent)}
+.tok.c3{background:color-mix(in srgb,var(--b4) 17%,transparent);border-color:color-mix(in srgb,var(--b4) 35%,transparent)}
+.tok.c4{background:color-mix(in srgb,var(--b5) 17%,transparent);border-color:color-mix(in srgb,var(--b5) 35%,transparent)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;margin-top:15px;background:var(--rule);border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.stat{background:var(--paper-2);padding:11px 13px}
+.stat .sl{font:600 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.stat .sv{font:600 1.22rem/1.15 var(--mono);color:var(--ink);letter-spacing:-.01em}
+.stat .sv.a{color:var(--accent)}
+.stat .sv.w{color:var(--amber)}
+.stat .sn{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+.bars{display:grid;gap:9px;margin-top:4px}
+.bar{display:grid;grid-template-columns:132px 1fr auto;gap:11px;align-items:center;font-size:13.5px}
+@media(max-width:560px){.bar{grid-template-columns:96px 1fr auto;gap:8px;font-size:12.5px}}
+.bar .bl{color:var(--ink-2);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .bt{height:17px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:4px;overflow:hidden}
+.bar .bf{height:100%;border-radius:4px;transition:width .22s ease}
+.bar .bv{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);min-width:52px;text-align:right}
+.bar.hi .bl{color:var(--ink);font-weight:650}
+
+.note{margin-top:15px;padding-top:13px;border-top:1px dashed var(--rule-2);font-size:13.5px;color:var(--ink-3);line-height:1.55}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+.theme{
+  position:fixed;right:16px;bottom:16px;z-index:50;
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--rule-2);
+  background:var(--paper-2);color:var(--ink-2);cursor:pointer;box-shadow:var(--shadow);
+  font-size:17px;line-height:1;display:grid;place-items:center;
+}
+.theme:hover{color:var(--accent);border-color:var(--accent)}
+.endnote{margin-top:4rem;padding-top:1.3rem;border-top:2px solid var(--ink);font-size:13.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <aside><div class="tocHead">On this page</div><nav id="toc"></nav></aside>
+  <main>
+    <header class="mast">
+      <div class="kicker">AI and Agents &middot; Academy Advanced</div>
+      <h1>Capstone: Plan, Design, Build and Ship an AI App</h1>
+      <div class="meta">
+        <span><b>Class 12</b> of 12</span>
+        <span class="pill">112 min + 8 min buffer</span>
+        <span>5 in-class quizzes</span>
+        <span>Build an AI Interview Coach in six stages, with guards against bad model output, and ship it. Then choose a capstone brief.</span>
+      </div>
+    </header>
+    <div id="content"><h2 id="agenda" data-label="Agenda">Agenda</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Section</th>
+<th>Minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>What we are building, and the six stages</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Plan: the one-page spec</td>
+<td>10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mockups before code</td>
+<td>10</td>
+</tr>
+<tr>
+<td></td>
+<td>Quiz 1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Frontend with fake data</td>
+<td>12</td>
+</tr>
+<tr>
+<td></td>
+<td>Quiz 2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Backend: build it, then break it four times</td>
+<td>26</td>
+</tr>
+<tr>
+<td></td>
+<td>Quiz 3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Connect it and run the security check</td>
+<td>8</td>
+</tr>
+<tr>
+<td></td>
+<td>Quiz 4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Put it on the internet</td>
+<td>12</td>
+</tr>
+<tr>
+<td></td>
+<td>Quiz 5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Capstone briefs, rubric and wrap-up</td>
+<td>11</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>112</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>This class is the start of the capstone, not the whole of it. You build one reference app live, an AI Interview Coach, through six stages: plan, mockups, frontend, backend, connect, deploy. Learners follow along, and then build their own capstone from the briefs in Section 8. Every stage has a rescue folder, so nobody is stuck while the class moves on.</div>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>What changed from the previous version, and why. This list is here so nothing in the class surprises you.</div>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>Now</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One 50-minute step: build the whole app with prompts</td>
+<td>Six stages, each with a spec, a prompt, a test and a checkpoint</td>
+<td>The instructor feedback asked for plan, then mockups, then frontend, then backend</td>
+</tr>
+<tr>
+<td>Next.js and shadcn on Vercel, FastAPI on Render</td>
+<td>Plain HTML and JavaScript served by FastAPI, one deploy on Render</td>
+<td>One URL and one service to debug. No cross-origin problems. Fewer installs in a live class</td>
+</tr>
+<tr>
+<td>The model <code>llama-3.3-70b-versatile</code></td>
+<td><code>openai/gpt-oss-120b</code>, the same model as Classes 7, 8 and 10</td>
+<td>Groq lists the old model for shutdown on 16 August 2026, which has passed</td>
+</tr>
+<tr>
+<td>Gemini 2.0 Flash as a fallback</td>
+<td>Any OpenAI-compatible provider, by changing the base URL</td>
+<td>The Gemini model named is old, and one code path is easier to teach</td>
+</tr>
+<tr>
+<td>Report JSON was assumed to be correct</td>
+<td>A stand-in model returns bad output on purpose, and learners add four guards one at a time</td>
+<td>Real models do return bad JSON, and a class must not depend on one doing it on cue</td>
+</tr>
+<tr>
+<td>No briefs and no rubric</td>
+<td>Four briefs, one rubric, three extension levels, a submission list</td>
+<td>Requested in the instructor feedback</td>
+</tr>
+<tr>
+<td>No spec, Git or security steps</td>
+<td>Spec first, a checkpoint at every stage, a security check before deploy</td>
+<td>The habits from Class 11, used on a bigger build</td>
+</tr>
+</tbody>
+</table>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>What was checked and what was not. The whole app, at every stage, was run on 17 November 2026 with Python 3.13, FastAPI 0.163, Uvicorn 0.54 and the OpenAI Python library 3.52. The stand-in model was used in a real Chromium browser. That confirmed: the happy path works in the browser from setup to report; each of the four planted failures happens on the unguarded backend and is gone on the guarded one; bad input is refused with a 422; user text and model text cannot run as code; and the real-model code path works against a local stand-in that speaks the same protocol, including a wrong key and a rate limit. It did not confirm: a real Groq response, so whether <code>openai/gpt-oss-120b</code> always follows "JSON only" is unknown, which is why the guards stay; a real deploy on Render; Cursor or Copilot behaviour; the exact wording of the Render and GitHub screens; or whether Render's default Python version suits the packages. Do one full dry run, including a real Groq key and a real Render deploy, at least a day before. It takes about 40 minutes.</div>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>Pre-class homework, posted three days ahead. One: install Cursor and sign in. Two: install Python 3.10 or newer and Git, and check <code>python --version</code> and <code>git --version</code> in a terminal. Three: make a free GitHub account. Four: make a free Render account, and check at sign-up whether a card is asked for. Five: keep the Groq key from earlier classes. Learners who cannot install can still follow Sections 1 to 4 in a browser and use the stage folders, and can pair for the rest.</div>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>Dry-run checklist, 40 minutes. One, unzip the stages and run <code>python instructor_check.py stage3_backend</code>. Seven checks should fail. Two, run it on <code>stage5_guarded</code>. All eight should pass. Three, run <code>stage5_guarded</code> with <code>LLM_MODE=real</code> and your Groq key, and complete one interview in the browser. Note whether the report arrives as clean JSON or needs the guard. Four, push the stage 5 folder to a GitHub repository and deploy it on Render with the commands in Section 7. Five, open the live URL and time the first load. Six, read the fast-changing facts at the end of this script and fix anything that moved. Seven, warm the deployed service two minutes before class by opening its URL.</div>
+<p>Dataset link — One zip, shared in the class channel before class.</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage1_mockups</td>
+<td>Three static pages: setup, interview and report</td>
+</tr>
+<tr>
+<td>stage2_frontend</td>
+<td>The working frontend with fake data and no backend</td>
+</tr>
+<tr>
+<td>stage3_backend</td>
+<td>The backend before the guards. It has four planted failures</td>
+</tr>
+<tr>
+<td>stage4_connected</td>
+<td>The frontend joined to the unguarded backend</td>
+</tr>
+<tr>
+<td>stage5_guarded</td>
+<td>The finished app, with all four guards and the checks</td>
+</tr>
+<tr>
+<td>instructor_check.py</td>
+<td>A script that runs the stand-in scenarios against a stage and prints pass or fail</td>
+</tr>
+</tbody>
+</table>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>The stand-in model is a file called <code>fake_llm.py</code>, and it is part of the dataset. It returns scripted replies, including bad ones. You switch its behaviour by editing one word in <code>backend/fake_scenario.txt</code>. The server picks up the change on the next request, so you never restart it. Learners do not write this file. Say so, so nobody thinks you are faking the model: it is a test tool, and the real model is switched on in Section 6.</div>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>Groq's free plan limits requests and tokens per minute. The class mostly uses the stand-in model, so a room of learners will not hit the limit. The real model is used in two places only: your demo in Section 1, and learners' final check in Sections 6 and 7. If someone sees a rate-limit message, they should wait a minute. The app shows a friendly message for it, which is the guard from Section 5 working.</div>
+<h2 id="section-1" data-label="What we are building, and the six stages" data-mins="8"><span class="secn">Section 1 &middot; 8 min</span>What we are building, and the six stages</h2>
+<p>Today you build an AI app, and put it on the internet. It is called the AI Interview Coach.</p>
+<p>You pick a topic, say Binary trees, and a difficulty. An AI interviewer asks you a question. You answer. It reacts to your answer, probes deeper or moves on, and when it has seen enough, it gives you a report: a score, a verdict, strengths, and what to revise.</p>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>Show it first. Run the finished app on your machine with the real model, or open your deployed copy. Do one short interview in front of the class, and answer one question badly on purpose. The reaction to the bad answer is the moment to aim for. Keep this under two minutes.</div>
+<p>Real products are not built in one go. They are built in stages, and each stage has something you check before you move on.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What you produce</th>
+<th>What you check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan</td>
+<td>A one-page spec</td>
+<td>Each rule can be tested</td>
+</tr>
+<tr>
+<td>Mockups</td>
+<td>Three screens as pictures</td>
+<td>The flow makes sense</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>The screens, working, with fake data</td>
+<td>You can click through it</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>An API and the model behind it</td>
+<td>It survives bad model output</td>
+</tr>
+<tr>
+<td>Connect</td>
+<td>Screens talking to the backend</td>
+<td>The whole flow works, with no key in the browser</td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td>A public link</td>
+<td>It works for someone else</td>
+</tr>
+</tbody>
+</table>
+<p>Use the visualizer below. Click each stage and see what you produce, what you check, and what a mistake costs there.</p>
+<p>You also bring the three habits from Class 11. Write a spec first. Checkpoint before every AI change. Review with tests, not only by reading.</p>
+<div class="lbl ask"><span class="tag">Ask Learners</span>At which stage is a mistake cheapest to fix, and at which is it most expensive?</div>
+<p>Cheapest at the plan, because you are only changing words. Most expensive after deploy, because other people are already using it. Every stage in this class exists to catch mistakes one step earlier.</p>
+<div class="lbl important"><span class="tag">Important</span>The stages are not a rule about tools. They are a way to avoid asking the AI for everything at once. One big prompt gives you one big pile of code you cannot check. Six small ones give you six things you can.</div>
+<h2 id="section-2" data-label="Plan: the one-page spec" data-mins="10"><span class="secn">Section 2 &middot; 10 min</span>Plan: the one-page spec</h2>
+<p>Step 1 - Create a new folder called <code>interview-coach</code>, and open it in Cursor.</p>
+<p>Step 2 - Open the terminal in Cursor, and start Git.</p>
+<pre><code>git init
+</code></pre>
+<p>Step 3 - Create a file called <code>SPEC.md</code>, and write this in it.</p>
+<pre><code># AI Interview Coach: spec
+
+Product: A candidate picks a topic and a difficulty. An AI interviewer asks questions one at a time and reacts to each answer. At the end the candidate sees a report.
+Users: students preparing for technical interviews.
+
+Screens:
+1. Setup: a topic box and an Easy, Medium or Hard choice.
+2. Interview: a chat, and a status line showing the question number.
+3. Report: a score out of 100, a Pass or Fail verdict, strengths, things to improve, and topics to revise.
+
+How the AI is used:
+- Start: given the topic and difficulty, ask the first question.
+- Each answer: say briefly how strong it was, then probe or ask the next question.
+- End: write a report as JSON.
+
+Rules:
+- The topic is 1 to 80 characters. The difficulty is Easy, Medium or Hard.
+- An interview has at most 6 questions, and the server enforces it.
+- The report always has a score from 0 to 100, a verdict, and three lists.
+- The API key never reaches the browser or the repository.
+- Text from users and from the model is shown as text, never as HTML.
+
+What can go wrong, and what the user sees:
+- The model's report is not valid JSON.
+- The model never ends the interview.
+- The model service is busy.
+- The server restarts in the middle of an interview.
+
+Done when: a full interview works in the browser from setup to report, and each thing that can go wrong shows a clear message instead of breaking.
+</code></pre>
+<p>Step 4 - Make your first checkpoint.</p>
+<pre><code>git add -A
+git commit -m &quot;Add the spec&quot;
+</code></pre>
+<p>The part that makes a spec useful is the list of what can go wrong. You are deciding, before any code exists, what the user will see when something breaks. We will build each of those four guards in Section 5, one at a time.</p>
+<h3>The shape of the app</h3>
+<p>Draw it as three boxes in a line.</p>
+<pre><code>Browser  -&gt;  FastAPI server  -&gt;  Language model
+(HTML, JS)   (Python)             (Groq)
+</code></pre>
+<p>The browser never talks to the model. The server does, and the server holds the key. That one decision is why the key stays safe, and it is why a backend exists at all.</p>
+<p>Use the visualizer below. Step through one answer and see where the key is visible.</p>
+<div class="lbl ask"><span class="tag">Ask Learners</span>Why can the browser not simply call the model itself, and skip the server?</div>
+<p>Because the call needs the API key, and anything in the browser can be read by whoever opens the page. The server is where the secret lives, and where the rules about turn limits and bad output are enforced.</p>
+<div class="lbl doubt"><span class="tag">Doubt by Learner</span>"Why not build everything with one AI prompt? It is faster."</div>
+<p>It is faster to produce, and slower to trust. One big prompt makes one big change, and when something is wrong you cannot tell which part caused it. Each stage here is small enough to test on its own, and you checkpoint after each, so a bad change is one command to undo.</p>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>Learners will want to change the product, a different topic, a different scenario. Encourage it in their own capstone. For today's build, keep to the reference spec so everyone's code matches the stage folders.</div>
+<h2 id="section-3" data-label="Mockups before code" data-mins="10"><span class="secn">Section 3 &middot; 10 min</span>Mockups before code</h2>
+<p>A mockup is a picture of a screen, here a static HTML page with no behaviour. Changing a picture takes seconds. Changing a finished app takes hours. So we settle the design first.</p>
+<p>Step 1 - Open the AI panel in Cursor, and set it to Agent mode. The shortcut is usually Cmd+I on Mac and Ctrl+I on Windows, but check the menu if it differs.</p>
+<p>Step 2 - Send this.</p>
+<pre><code>Read SPEC.md. Create a folder called mockups with three static HTML pages, setup.html, interview.html and report.html, and one shared style.css.
+No JavaScript and no libraries. Fill each page with realistic sample content, so I can judge the layout.
+The look: clean and calm, a white card layout on a light background, one green accent colour, readable on a phone.
+</code></pre>
+<p>Step 3 - Open each page in your browser. Do not change anything yet. Ask yourself: could a first-time user tell what to do on each screen?</p>
+<p>Step 4 - Ask for one change. Be specific. For example:</p>
+<pre><code>On report.html, make the score much larger and put the verdict next to it as a coloured badge. Change nothing else.
+</code></pre>
+<p>Step 5 - Make a checkpoint.</p>
+<pre><code>git add -A
+git commit -m &quot;Add mockups&quot;
+</code></pre>
+<div class="lbl ask"><span class="tag">Ask Learners</span>Which screen was hardest to design, and what decision did it force?</div>
+<p>Usually the report. It forces you to decide what a useful result is: a number, a verdict, or advice. That decision belongs in the spec, and the AI cannot make it for you.</p>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>If a learner's mockups look plain or odd, that is fine. The point is to look and decide before building. If anyone is stuck, the <code>stage1_mockups</code> folder has the reference pages. Any free chat assistant can also make these mockups, so a learner who cannot install Cursor can follow this section in a browser.</div>
+<section class="quiz" data-ans="C" data-exp="A change to a static page is quick, and a change to a working app is slow, so you want to make design mistakes early. Tools do not require mockups, they do not speed up the app, and they do not replace a spec: the spec says what the app must do, and the mockups show how it looks."><div class="qhead"><span class="qnum">In-class quiz 1</span></div><div class="qbody"><p class="qtext">Why create static mockups of the three screens before the AI writes any working code?</p><div class="opts"><button class="opt" data-k="A"><span class="k">A</span><span>Mockups are required before an AI editor will generate any working code at all</span></button><button class="opt" data-k="B"><span class="k">B</span><span>Mockups make the final app load faster in the browser</span></button><button class="opt" data-k="C"><span class="k">C</span><span>Changing a picture is cheap, so layout and flow are settled before code</span></button><button class="opt" data-k="D"><span class="k">D</span><span>Mockups let you skip writing a spec for the project</span></button></div><div class="verdict"><span class="vt"></span> <span class="vx"></span></div></div></section>
+<h2 id="section-4" data-label="Frontend with fake data" data-mins="12"><span class="secn">Section 4 &middot; 12 min</span>Frontend with fake data</h2>
+<p>Now we build the screens so they work, but with made-up replies. There is no backend yet. This lets us check the screens and the flow on their own.</p>
+<p>Step 1 - Send this to the AI.</p>
+<pre><code>Read SPEC.md and the mockups folder. Turn the three mockups into one working page in a folder called frontend: index.html, style.css and app.js. Plain HTML, CSS and JavaScript, no libraries.
+Show one screen at a time. There is no backend yet, so app.js has a constant USE_MOCK = true and uses fake replies: three questions, then a finished state, then a fixed report.
+Rules: show all text from users or from the model with textContent, never innerHTML. Disable the Send button while waiting for a reply. Show errors in a banner at the top of the page.
+</code></pre>
+<p>Step 2 - Open <code>frontend/index.html</code> in the browser. Run through a whole interview.</p>
+<p>Step 3 - Test it like a user who is not being kind.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Do this</th>
+<th>A correct page would</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Click Start interview with the topic empty</td>
+<td>Not start</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Use the topic <code>&lt;img src=x onerror="document.body.style.background='tomato'"&gt;</code></td>
+<td>Show the text as it is, and stay white</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Click Send twice quickly</td>
+<td>Send one answer</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Make the window as narrow as a phone</td>
+<td>Stay readable, with no sideways scroll</td>
+</tr>
+</tbody>
+</table>
+<p>Step 4 - Fix what fails, one thing at a time. Use a precise report, as in Class 11: what you did, what you expected, what happened.</p>
+<p>Step 5 - Checkpoint.</p>
+<pre><code>git add -A
+git commit -m &quot;Frontend with fake data&quot;
+</code></pre>
+<div class="lbl important"><span class="tag">Important</span>Test 2 is the same habit as Class 11. If your AI used <code>innerHTML</code> to show text, the page will turn red. The fix is <code>textContent</code>. This is the first place a security check belongs, and it costs nothing here.</div>
+<div class="lbl ask"><span class="tag">Ask Learners</span>The replies are fake. What did you learn by testing against them?</div>
+<p>That the screens, the flow and the layout work. Whatever goes wrong later, you already know the screens are not the cause. This is why we build the frontend against fake data first.</p>
+<div class="lbl doubt"><span class="tag">Doubt by Learner</span>"Can I use React or Next.js for this?"</div>
+<p>Yes, in your own capstone, if you know it. Today we use plain JavaScript because it has no install step, and nothing to configure while we teach. The ideas, screens, state, calls to an API, are the same in any framework.</p>
+<section class="quiz" data-ans="A" data-exp="Separating the stages means each one can be checked alone, and a problem in a later stage is not confused with an earlier one. Servers can be tested without a frontend, fake data has no effect on final speed, and a frontend can be built first."><div class="qhead"><span class="qnum">In-class quiz 2</span></div><div class="qbody"><p class="qtext">Why build the frontend against fake data before the backend exists?</p><div class="opts"><button class="opt" data-k="A"><span class="k">A</span><span>The screens and flow can be checked alone, so later failures point at the backend</span></button><button class="opt" data-k="B"><span class="k">B</span><span>Real servers cannot be tested at all until a frontend exists to send them requests</span></button><button class="opt" data-k="C"><span class="k">C</span><span>Fake data makes the final app run faster once it is deployed to users</span></button><button class="opt" data-k="D"><span class="k">D</span><span>A frontend cannot be built until its backend exists and is serving data</span></button></div><div class="verdict"><span class="vt"></span> <span class="vx"></span></div></div></section>
+<h2 id="section-5" data-label="Backend: build it, then break it four times" data-mins="26"><span class="secn">Section 5 &middot; 26 min</span>Backend: build it, then break it four times</h2>
+<p>The backend is a small Python server with three jobs: start an interview, take an answer, and write the report. It talks to the model, so it is where things go wrong.</p>
+<p>Step 1 - Ask the AI for it, from the spec.</p>
+<pre><code>Read SPEC.md. Create a folder called backend with a FastAPI app in main.py, a file llm_service.py with one function complete(messages) that calls an OpenAI-compatible chat API, and prompts.py with the interviewer and report prompts.
+Endpoints: POST /api/start, POST /api/answer, POST /api/report, GET /api/health.
+Keep sessions in a Python dictionary in memory. The key and the model name come from environment variables, never from code.
+</code></pre>
+<p>Step 2 - Your AI's backend will differ from your neighbour's. So we all switch to one shared version. Rename your <code>backend</code> folder to <code>my_backend</code>, so you keep it. Then copy the <code>backend</code> folder from <code>stage3_backend</code> into your project. It includes the stand-in model.</p>
+<p>Step 3 - Set up and start it.</p>
+<pre><code>cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn main:app --reload
+</code></pre>
+<p>On Windows, activate with <code>.venv\Scripts\activate</code>, and copy with <code>copy .env.example .env</code>.</p>
+<p>Step 4 - In a second terminal, run a whole interview.</p>
+<pre><code>cd backend
+python try_interview.py
+</code></pre>
+<p>You see each call, its status, and the reply. The model here is the stand-in, which gives a clean interview and a clean report.</p>
+<p>Step 5 - Checkpoint.</p>
+<pre><code>git add -A
+git commit -m &quot;Backend: the happy path&quot;
+</code></pre>
+<div class="lbl important"><span class="tag">Important</span>The stand-in model is a test tool in the folder, called <code>fake_llm.py</code>. It is not the real model. It lets us make the model misbehave on purpose, so we can see how the backend copes. You change what it does by editing one word in <code>backend/fake_scenario.txt</code>.</div>
+<p>Use the visualizer below. Pick a failure and see what the unguarded and the guarded backend each do.</p>
+<h3>Failure 1: the report arrives wrapped in other text</h3>
+<p>Models often wrap JSON in a code fence, or add a sentence before it. Your code expects plain JSON.</p>
+<p>Step 6 - Open <code>backend/fake_scenario.txt</code> and change the word to <code>fences</code>. Run the interview again.</p>
+<pre><code>python try_interview.py
+</code></pre>
+<p>The report call returns a 500 error. The server log shows a JSON error. The model did give a report. The code could not read it.</p>
+<p>Step 7 - The fix. Send this.</p>
+<pre><code>In backend/main.py, the /api/report endpoint fails because the model wraps its JSON in a code fence or other text, and json.loads cannot read it.
+Expected: find the first { and the last } in the reply, and parse only that part.
+Change only how the report reply is parsed.
+</code></pre>
+<p>Step 8 - Run <code>python try_interview.py</code> again. The report arrives. Checkpoint with a message of your own.</p>
+<h3>Failure 2: the report parses, but it is the wrong shape</h3>
+<p>Step 9 - Change the scenario word to <code>badfields</code>. Run the interview again.</p>
+<p>The report call returns 200, with a score of <code>"8/10"</code> as text, no verdict, and an improvements field that is a string. Nothing crashed. A broken report went straight to the user. This is the worst kind of failure, because nothing warns you.</p>
+<p>Step 10 - The fix has two halves: check what comes in, and check what goes out. Send this.</p>
+<pre><code>In backend/main.py, the report is returned even when it has the wrong shape, for example a score of &quot;8/10&quot; and no verdict.
+Expected: define a Pydantic model for the report: score is an integer from 0 to 100, verdict is Pass or Fail, and strengths, improvements and revise are lists of strings. Validate the model's reply against it.
+If it is invalid, ask the model once more and tell it what was wrong. If it is still invalid, return a 502 with a clear message.
+Also validate the requests: topic 1 to 80 characters, difficulty Easy, Medium or Hard, answer 1 to 2000 characters.
+</code></pre>
+<p>Step 11 - Run <code>python try_interview.py</code>. With <code>badfields</code>, the first reply is bad, the retry is good, and the report arrives. Change the scenario to <code>alwaysbad</code>, and you get a clear 502 message. Checkpoint.</p>
+<div class="lbl ask"><span class="tag">Ask Learners</span>Why does the retry tell the model what was wrong, and not just ask again?</div>
+<p>Asking again unchanged often gives the same mistake. Telling it what was invalid gives it something to correct. And one retry is a limit on cost. Two attempts, then a clear error.</p>
+<h3>Failure 3: the interview never ends</h3>
+<p>Step 12 - Change the scenario word to <code>neverends</code>, and run <code>python try_interview.py 10</code>.</p>
+<p>The stand-in model never says the interview is complete. After ten answers, it is still asking questions. A real model can do this too, and a prompt line asking it to stop is only a request.</p>
+<p>Step 13 - The fix belongs outside the model. Send this.</p>
+<pre><code>In backend/main.py, an interview never ends if the model never says it is complete.
+Expected: a constant MAX_TURNS = 6. After the sixth answer the server marks the interview finished, whatever the model said, and adds a short line saying time is up.
+Change only the answer endpoint.
+</code></pre>
+<p>Use the visualizer below. Set when the model ends the interview and what the limit is, and see which one wins.</p>
+<p>Step 14 - Run it again. The interview ends at six, and the report works. Checkpoint.</p>
+<h3>Failure 4: the model service is busy</h3>
+<p>Step 15 - Change the scenario word to <code>ratelimit</code>. Run the interview.</p>
+<p>The first call to the model is refused, as a busy service does, and your server returns a 500. A second try would work, but the user should not have to know that.</p>
+<p>Step 16 - The fix. Send this.</p>
+<pre><code>In backend/main.py, when the model service is busy the server returns a 500.
+Expected: a helper ask(messages) that tries the model up to 2 times with a short pause between tries. If it is still busy, return a 503 with the message &quot;The coach is busy right now. Please try again in a moment.&quot;
+Use this helper everywhere the model is called.
+</code></pre>
+<p>Step 17 - Run it again with <code>ratelimit</code>, and the retry gets through. Change the scenario to <code>ratelimit_always</code>, and you see the friendly 503. Checkpoint.</p>
+<p>Step 18 - Run the full check. Copy <code>instructor_check.py</code> from the zip into your project folder, next to <code>backend</code>, and run it.</p>
+<pre><code>python instructor_check.py .
+</code></pre>
+<p>Your backend should now pass every line. Each guard you added turned one failing line into a passing one.</p>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>If time is short, run Failures 3 and 4 as a demonstration and let learners do Failures 1 and 2. Failure 2 matters most, because nothing breaks. If a learner's own AI-written backend already handles a failure, say that is good luck, and that the stand-in scenarios still show it. The stage folders are the safety net: <code>stage3_backend</code> is the start of this section, and <code>stage5_guarded</code> is the end.</div>
+<div class="lbl doubt"><span class="tag">Doubt by Learner</span>"Will the real model really do these things?"</div>
+<p>Sometimes. Models wrap JSON in a fence often, and busy services are normal on a free plan. The point is not how often. The point is that your code should not depend on the model behaving. A guard that never fires costs nothing, and one that fires once saves a user.</p>
+<div class="lbl doubt"><span class="tag">Doubt by Learner (Optional)</span>"Why does the server enforce the turn limit and not the model?"</div>
+<p>Because the model is the thing you cannot control. Anything that must always hold, a limit, a format, a safety rule, belongs in code the model cannot skip. This is the same idea as Max Iterations in Class 10.</p>
+<section class="quiz" data-ans="D" data-exp="A rule enforced by your own code holds whatever the model does. A prompt instruction is a request the model can ignore, a model&#x27;s count can be wrong, and a lower temperature makes output steadier but gives no guarantee."><div class="qhead"><span class="qnum">In-class quiz 3</span></div><div class="qbody"><p class="qtext">Your interview model never signals that the interview is over. Which approach is certain to end it after a fixed number of questions?</p><div class="opts"><button class="opt" data-k="A"><span class="k">A</span><span>Add a line to the prompt telling the model to stop after exactly six questions</span></button><button class="opt" data-k="B"><span class="k">B</span><span>Ask the model to count the questions and report how many remain</span></button><button class="opt" data-k="C"><span class="k">C</span><span>Lower the model&#x27;s temperature so it behaves more predictably</span></button><button class="opt" data-k="D"><span class="k">D</span><span>Count the answers in server code, and end the interview at the limit</span></button></div><div class="verdict"><span class="vt"></span> <span class="vx"></span></div></div></section>
+<h2 id="section-6" data-label="Connect it and run the security check" data-mins="8"><span class="secn">Section 6 &middot; 8 min</span>Connect it and run the security check</h2>
+<p>Now we join the screens to the backend.</p>
+<p>Step 1 - In <code>frontend/app.js</code>, change <code>USE_MOCK = true</code> to <code>USE_MOCK = false</code>. The page now calls <code>/api/start</code>, <code>/api/answer</code> and <code>/api/report</code> on the same server.</p>
+<p>Step 2 - Make sure the server is running with the stand-in model, set the scenario back to <code>happy</code>, and open <code>http://127.0.0.1:8000</code>. The backend serves the frontend folder, so one address shows the whole app.</p>
+<p>Step 3 - Run a whole interview in the browser.</p>
+<p>Step 4 - Now try the failure scenarios in the browser. Change <code>fake_scenario.txt</code>, and run through again.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>What the user should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fences</td>
+<td>A normal report</td>
+</tr>
+<tr>
+<td>alwaysbad</td>
+<td>A banner saying the report could not be generated, and the Report button still works</td>
+</tr>
+<tr>
+<td>neverends</td>
+<td>The interview ends by itself at six questions</td>
+</tr>
+<tr>
+<td>ratelimit_always</td>
+<td>A banner saying the coach is busy</td>
+</tr>
+</tbody>
+</table>
+<p>Step 5 - Checkpoint.</p>
+<pre><code>git add -A
+git commit -m &quot;Connect frontend and backend&quot;
+</code></pre>
+<h3>The security check</h3>
+<p>Before anything goes on the internet, run four checks. They take two minutes.</p>
+<p>Step 6 - Search the frontend for anything that looks like a key. It should find nothing.</p>
+<pre><code>grep -ri &quot;api_key\|gsk_\|bearer&quot; frontend
+</code></pre>
+<p>On Windows PowerShell, use <code>Select-String -Path frontend\* -Pattern "api_key","gsk_","bearer"</code>.</p>
+<p>Step 7 - Confirm that Git will not commit your secrets file. This should print the path.</p>
+<pre><code>git check-ignore backend/.env
+</code></pre>
+<p>Step 8 - Confirm <code>.env.example</code> holds no real key. Open it and look.</p>
+<p>Step 9 - Open the browser's developer tools, go to the Network tab, run an interview, and look at the requests. They go to <code>/api/...</code> and carry a topic and an answer, and no key.</p>
+<p>Step 10 - Test one more injection. Start an interview with this as the topic.</p>
+<pre><code>&lt;img src=x onerror=&quot;document.body.style.background='tomato'&quot;&gt;
+</code></pre>
+<p>The page should stay white, and the topic should appear as text.</p>
+<div class="lbl important"><span class="tag">Important</span>The key lives in one place: the server's environment. If a check fails, fix it before you deploy, and if a real key was ever pasted into a file you committed, treat it as leaked and create a new one.</div>
+<h3>Switch on the real model</h3>
+<p>Step 11 - Edit <code>backend/.env</code>. Replace its contents with this, with your own key.</p>
+<pre><code>LLM_MODE=real
+LLM_API_KEY=your-groq-key
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-120b
+</code></pre>
+<p>Step 12 - Stop and start the server, because it reads <code>.env</code> when it starts. Run one real interview in the browser.</p>
+<div class="lbl ask"><span class="tag">Ask Learners</span>How different is the real interviewer from the stand-in? Did your guards fire?</div>
+<p>The real model reacts to what you actually said, so it feels different. Whether a guard fired depends on the run. If none did, the safety net was there and was not needed.</p>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>The real model's behaviour was not tested for this script. If a learner's real report fails to parse, look at the server log first. It tells you whether the reply was fenced, mis-shaped, or empty. Do not tell the class the real model will or will not need the guards. Show what you see.</div>
+<div class="lbl important"><span class="tag">Disclaimer</span>Never paste your real key into a chat with an AI, into the spec, or into any file that is committed. The <code>.env</code> file is for the key, and <code>.gitignore</code> keeps it out of Git.</div>
+<section class="quiz" data-ans="B" data-exp="Anything in the browser or the repository can be read by others. The key belongs in the server&#x27;s environment, where only your backend can see it. A spec is a file you commit and share, and an example file is also committed and public."><div class="qhead"><span class="qnum">In-class quiz 4</span></div><div class="qbody"><p class="qtext">Where should the Groq API key live in this app?</p><div class="opts"><button class="opt" data-k="A"><span class="k">A</span><span>In `app.js`, so the browser can call the model directly without a server</span></button><button class="opt" data-k="B"><span class="k">B</span><span>In the server&#x27;s environment, never in browser code or the repo</span></button><button class="opt" data-k="C"><span class="k">C</span><span>In `SPEC.md`, so the AI editor can read it when it builds the project</span></button><button class="opt" data-k="D"><span class="k">D</span><span>In `.env.example`, committed to Git, so every teammate has the key</span></button></div><div class="verdict"><span class="vt"></span> <span class="vx"></span></div></div></section>
+<h2 id="section-7" data-label="Put it on the internet" data-mins="12"><span class="secn">Section 7 &middot; 12 min</span>Put it on the internet</h2>
+<p>Step 1 - Create a new empty repository on GitHub. Do not add a README. Copy its address.</p>
+<p>Step 2 - Push your project.</p>
+<pre><code>git branch -M main
+git remote add origin https://github.com/YOUR-NAME/interview-coach.git
+git push -u origin main
+</code></pre>
+<p>Use your own GitHub name in the address. Check on GitHub that there is no <code>.env</code> file in the repository.</p>
+<p>Step 3 - In Render, create a new Web Service, and connect your GitHub repository.</p>
+<p>Step 4 - Fill in these settings.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language</td>
+<td>Python 3</td>
+</tr>
+<tr>
+<td>Build Command</td>
+<td><code>pip install -r backend/requirements.txt</code></td>
+</tr>
+<tr>
+<td>Start Command</td>
+<td><code>cd backend &amp;&amp; uvicorn main:app --host 0.0.0.0 --port $PORT</code></td>
+</tr>
+<tr>
+<td>Instance type</td>
+<td>Free</td>
+</tr>
+</tbody>
+</table>
+<p>Step 5 - Add environment variables, one by one, in the service settings. These are the same four as in <code>.env</code>, and this is where the key goes on the server.</p>
+<pre><code>LLM_MODE=real
+LLM_API_KEY=your-groq-key
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-120b
+</code></pre>
+<p>Step 6 - Deploy, and wait for the build to finish. Open the address Render gives you, which ends in <code>onrender.com</code>.</p>
+<p>Step 7 - Run one full interview on the live address, ideally from your phone.</p>
+<div class="lbl ask"><span class="tag">Ask Learners</span>The first page load was slow. Why might that be?</div>
+<p>On the free plan, a service goes to sleep after about 15 minutes with no visitors. The next visitor wakes it, which takes around a minute. That is a limit of the free plan, not a bug in your app.</p>
+<div class="lbl important"><span class="tag">Disclaimer</span>Render's free plan sleeps after inactivity, and gives a monthly pool of hours shared across your free services. These terms change, so check Render's current pricing page. A card was not required at the time of writing, but check at sign-up.</div>
+<h3>What a free host teaches you</h3>
+<p>Use the visualizer below. Start an interview, restart the server, and see what happens to the session.</p>
+<p>Your sessions live in a Python dictionary, in the server's memory. When the service sleeps, restarts, or redeploys, that memory is gone, and so is every interview in progress.</p>
+<p>Step 8 - Try it locally. Start an interview in the browser, answer once, then stop the server and start it again. Send another answer.</p>
+<p>The page shows the banner "That interview was not found. Please start again." That message is the 404 from your own backend, and it is a better result than a crash. But the interview is lost.</p>
+<p>Step 9 - Note the fix, and do not build it today. Sessions need to be stored somewhere that survives a restart, a database or a file. That is Level 2 in the extensions below.</p>
+<div class="lbl important"><span class="tag">Important</span>A deployed app shares its address with anyone who has the link, and each visit spends your Groq quota. For a class project, do not post the link publicly. Rate limits per visitor are an extension.</div>
+<div class="lbl doubt"><span class="tag">Doubt by Learner</span>"Do I need Vercel or Docker for this?"</div>
+<p>Not for this. One service on Render serves both the frontend and the backend. Splitting them across two hosts is a common design for bigger apps, and it brings extra settings between them. You can try it in an extension, once the single-service version works.</p>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>Open your deployed URL about two minutes before you show it, so it is awake. If Render's build fails on a package, look at the build log first. A very new Python version may lack a ready-made package, and Render's guide on choosing a Python version is the fix. This was not tested on Render, so do it in your dry run.</div>
+<section class="quiz" data-ans="C" data-exp="State kept in a program&#x27;s memory disappears when the program stops. The browser holds only the session id, and the model provider keeps no session for you. Git stores your code, never your running data. A database or a file would survive a restart."><div class="qhead"><span class="qnum">In-class quiz 5</span></div><div class="qbody"><p class="qtext">A user is halfway through an interview on your free-hosted app when the service goes to sleep and restarts. What happens to their interview, and why?</p><div class="opts"><button class="opt" data-k="A"><span class="k">A</span><span>It continues normally, because the browser keeps the whole interview</span></button><button class="opt" data-k="B"><span class="k">B</span><span>It is saved on the model provider&#x27;s side and restored on the next request</span></button><button class="opt" data-k="C"><span class="k">C</span><span>It is lost, because the sessions were kept only in the server&#x27;s memory</span></button><button class="opt" data-k="D"><span class="k">D</span><span>It is restored from Git, because the code was committed</span></button></div><div class="verdict"><span class="vt"></span> <span class="vx"></span></div></div></section>
+<h2 id="section-8" data-label="Capstone briefs, rubric and wrap-up" data-mins="11"><span class="secn">Section 8 &middot; 11 min</span>Capstone briefs, rubric and wrap-up</h2>
+<p>You now have the method. Your capstone is to use it on an app of your own, chosen from these briefs, or your own idea if it fits the same shape.</p>
+<h3>The briefs</h3>
+<p>Every brief has three screens, a spec, a backend with a model behind it, and at least two of the guards from Section 5.</p>
+<table>
+<thead>
+<tr>
+<th>Brief</th>
+<th>What the user does</th>
+<th>The AI stages</th>
+<th>Guards it must show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interview Coach</td>
+<td>Practises an interview and gets a report</td>
+<td>Start, react to each answer, write a report</td>
+<td>Fix bad JSON, cap the turns</td>
+</tr>
+<tr>
+<td>Study Buddy</td>
+<td>Picks a topic and takes a short quiz</td>
+<td>Write questions, grade each answer, summarise</td>
+<td>Validate the question format, cap the questions</td>
+</tr>
+<tr>
+<td>Negotiation Coach</td>
+<td>Practises asking for a raise with an AI manager</td>
+<td>Play the manager, react to each message, score the result</td>
+<td>Cap the turns, retry when busy</td>
+</tr>
+<tr>
+<td>Resume Reviewer</td>
+<td>Pastes a resume and a role, gets three fixes</td>
+<td>Check the input, review, format as JSON</td>
+<td>Validate the report, limit the input length</td>
+</tr>
+</tbody>
+</table>
+<p>Each brief needs: a one-page spec with a "what can go wrong" list, mockups of three screens, a frontend that works on fake data, a backend that survives a bad model reply, a live link, and a repository with a clear history of checkpoints.</p>
+<h3>The rubric</h3>
+<p>Use this to grade your own work before you submit it. Each row has four levels. Each criterion is weighted, and the weights add to 100. A Strong level earns the full weight, Meets earns 75 percent of it, Partial earns 40 percent, and Missing earns nothing.</p>
+<p>Use the visualizer below. Pick a level for each criterion and see your weighted score.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+<th>Strong</th>
+<th>Meets</th>
+<th>Partial</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works end to end</td>
+<td>25</td>
+<td>The live link completes the whole flow, and errors show clear messages</td>
+<td>The flow works locally and live, with minor rough edges</td>
+<td>Works only locally, or only the happy path</td>
+<td>Does not complete the flow</td>
+</tr>
+<tr>
+<td>Spec and plan</td>
+<td>15</td>
+<td>Rules are testable, a "what can go wrong" list, and mockups match the build</td>
+<td>A spec with rules and mockups</td>
+<td>A spec that is only a description</td>
+<td>No spec</td>
+</tr>
+<tr>
+<td>AI behaviour and guards</td>
+<td>20</td>
+<td>At least two guards, each with a test that shows it working</td>
+<td>Two guards in the code, one tested</td>
+<td>One guard, untested</td>
+<td>No guards</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>15</td>
+<td>The four checks from Section 6 pass, and text is shown as text</td>
+<td>Key is safe, text handling not checked</td>
+<td>Key is safe by luck</td>
+<td>A key in the repository or the browser</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>15</td>
+<td>A checkpoint after each stage, and a message that says what changed</td>
+<td>Several checkpoints</td>
+<td>One or two large commits</td>
+<td>A single commit</td>
+</tr>
+<tr>
+<td>Demo and reflection</td>
+<td>10</td>
+<td>A two-minute demo, plus a note on what broke and how you fixed it</td>
+<td>A demo</td>
+<td>A description only</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<h3>What you hand in</h3>
+<ul>
+<li>The link to your live app</li>
+<li>The link to your GitHub repository, with no secrets in it</li>
+<li>Your <code>SPEC.md</code></li>
+<li>A two-minute screen recording of a full run, including one failure scenario</li>
+<li>A short note: the three things that broke, and how you fixed each</li>
+</ul>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>The deadline, the submission channel and who grades are not part of this script. State them in the class channel before you close the session, so learners know where to send their work.</div>
+<h3>Extensions</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Time</th>
+<th>Ideas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>An afternoon</td>
+<td>Show a progress bar, let users download the report, add a dark theme, add a "hint" button</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A weekend</td>
+<td>Save sessions in SQLite so they survive a restart, add a limit on requests per visitor, add tests for your guards</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Longer</td>
+<td>Replace the single model with your Class 10 Interview Desk, called through Langflow's API from your backend. Or add sign-in, so each user keeps their own history</td>
+</tr>
+</tbody>
+</table>
+<div class="lbl ask"><span class="tag">Ask Learners</span>Which of the six stages will you spend the most time on for your own project, and why?</div>
+<p>Most people say the backend, because of the guards. Many say the plan, once they see that a good plan removes work later.</p>
+<p>What you now know. A real app is built in stages, plan, mockups, frontend, backend, connect, deploy, and each stage has something to check. A spec lists the rules and what can go wrong. A frontend can be built against fake data. A backend must not trust the model: it parses, validates, caps and retries. The key lives on the server. Free hosting sleeps and forgets, and a restart wipes memory. Checkpoints make every step reversible.</p>
+<p>What you built. A working AI Interview Coach, with a frontend, a guarded backend, a security check passed, and, if your deploy worked, a public link.</p>
+<div class="lbl ask"><span class="tag">Ask Learners</span>In one line: which guard from today would you add to something you have already built?</div>
+<p>You have now used every tool in this module: prompts, retrieval, workflows, agents, multi-agent systems, and an AI editor. The capstone is where you put them together, and the project you hand in is yours to keep.</p>
+<h3>Fast-changing facts for this section</h3>
+<div class="lbl instructor"><span class="tag">Note for Instructor</span>Recheck these the week before you teach, and fix them in place.</div>
+<ul>
+<li>The Groq model name <code>openai/gpt-oss-120b</code>, its availability, and the free-plan limits</li>
+<li>Cursor's free plan, its menus and the Agent mode shortcut</li>
+<li>Render's free web service terms: spin-down time, monthly hours, whether a card is asked, and the Python version it uses</li>
+<li>The Render dashboard field names and the build and start commands</li>
+<li>The package versions in <code>requirements.txt</code>: FastAPI, Uvicorn, OpenAI, python-dotenv and Pydantic</li>
+<li>GitHub's steps for creating a repository and pushing to it</li>
+<li>That <code>instructor_check.py</code> still gives seven fails on <code>stage3_backend</code> and eight passes on <code>stage5_guarded</code></li>
+</ul>
+<h3>Where these facts come from</h3>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Groq model deprecations, and the old model's shutdown date</td>
+<td>https://console.groq.com/docs/deprecations</td>
+</tr>
+<tr>
+<td>Groq's OpenAI-compatible API and base URL</td>
+<td>https://console.groq.com/docs/openai</td>
+</tr>
+<tr>
+<td>Render's free tier: spin-down, monthly hours, no card</td>
+<td>https://render.com/articles/platforms-with-a-real-free-tier-for-developers-in-2026</td>
+</tr>
+<tr>
+<td>Deploying a FastAPI app on Render: build and start commands</td>
+<td>https://render.com/docs/deploy-fastapi</td>
+</tr>
+<tr>
+<td>FastAPI</td>
+<td>https://fastapi.tiangolo.com</td>
+</tr>
+<tr>
+<td>Pydantic validation</td>
+<td>https://docs.pydantic.dev</td>
+</tr>
+<tr>
+<td>Cursor pricing and the free Hobby plan</td>
+<td>https://cursor.com/pricing</td>
+</tr>
+<tr>
+<td>Git: install and basic commands</td>
+<td>https://git-scm.com/doc</td>
+</tr>
+</tbody>
+</table></div>
+  </main>
+</div>
+
+<button class="theme" id="themeBtn" title="Switch light and dark" aria-label="Switch light and dark">&#9682;</button>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   0. theme
+   ============================================================ */
+try{
+  var saved=localStorage.getItem("c12-theme");
+  if(saved) document.documentElement.setAttribute("data-theme",saved);
+}catch(e){}
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var cur=document.documentElement.getAttribute("data-theme");
+  if(!cur){
+    cur=window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+  }
+  var next=cur==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("c12-theme",next);}catch(e){}
+});
+
+/* ============================================================
+   1. content is pre-rendered at build time; bind the quizzes
+   ============================================================ */
+var host=document.getElementById("content");
+
+Array.prototype.slice.call(host.querySelectorAll(".quiz")).forEach(function(box){
+  var ans=box.dataset.ans, exp=box.dataset.exp;
+  var verdict=box.querySelector(".verdict");
+  var opts=Array.prototype.slice.call(box.querySelectorAll(".opt"));
+  opts.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var correct=btn.dataset.k===ans;
+      opts.forEach(function(b){
+        b.disabled=true;
+        if(b.dataset.k===ans) b.classList.add("right");
+        else if(b===btn) b.classList.add("wrong");
+      });
+      verdict.className="verdict show "+(correct?"ok":"no");
+      verdict.querySelector(".vt").textContent=correct
+        ? "Correct. Answer "+ans+"."
+        : "Not that one. The answer is "+ans+".";
+      verdict.querySelector(".vx").textContent=exp;
+    });
+  });
+});
+
+/* ============================================================
+   4. helpers
+   ============================================================ */
+function el(tag,cls,html){
+  var n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(html!=null)n.innerHTML=html;
+  return n;
+}
+function viz(kicker,title,sub,bodyHTML){
+  var s=el("section","viz");
+  s.innerHTML='<div class="vhead"><div class="vk">'+kicker+'</div><h4>'+title+'</h4><p>'+sub+'</p></div>'+
+              '<div class="vbody">'+bodyHTML+'</div>';
+  return s;
+}
+// insert a node after the heading whose text starts with `prefix`
+function afterHeading(prefix,node){
+  var hs=host.querySelectorAll("h2,h3");
+  for(var i=0;i<hs.length;i++){
+    if(hs[i].textContent.trim().toLowerCase().indexOf(prefix.toLowerCase())===0){
+      var anchor=hs[i], next=anchor.nextElementSibling;
+      // slip past the first paragraph so the teaching line comes first
+      if(next&&next.tagName==="P") anchor=next;
+      anchor.after(node);
+      return true;
+    }
+  }
+  host.appendChild(node);
+  return false;
+}
+function fmtMoney(v){
+  if(v>=1000) return "$"+Math.round(v).toLocaleString();
+  if(v>=1) return "$"+v.toFixed(2);
+  return "$"+v.toFixed(4);
+}
+
+/* helpers shared by the Class 8 visualizers */
+function afterPara(fragment,node){
+  var ps=host.querySelectorAll("p,.lbl");
+  for(var i=0;i<ps.length;i++){
+    if(ps[i].textContent.indexOf(fragment)!==-1){ ps[i].after(node); return true; }
+  }
+  host.appendChild(node); return false;
+}
+function esc8(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function seg8(root,sel,items,cur,onPick){
+  root.querySelector(sel).innerHTML=items.map(function(t,i){
+    return '<button data-i="'+i+'"'+(i===cur?' class="on"':'')+'>'+esc8(t)+'</button>';
+  }).join("");
+  Array.prototype.slice.call(root.querySelectorAll(sel+" button")).forEach(function(b){
+    b.addEventListener("click",function(){onPick(+b.dataset.i);});
+  });
+}
+var CARD8='border:1px solid var(--rule-2);border-radius:10px;padding:12px 13px;background:var(--paper)';
+var KICK8='font:650 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;';
+
+/* ============================================================
+   VISUALIZER 1 - the six stages
+   ============================================================ */
+(function(){
+  var S=[
+    {n:"Plan",make:"A one-page spec: product, screens, AI steps, rules, what can go wrong.",check:"Each rule can be tested.",cost:1,costT:"Reword a sentence",folder:"None. You write SPEC.md."},
+    {n:"Mockups",make:"Three static pages: setup, interview, report.",check:"A first-time user can tell what to do on each screen.",cost:2,costT:"Edit a picture",folder:"stage1_mockups"},
+    {n:"Frontend",make:"The screens, working, on fake replies.",check:"You can click through the whole flow. Hostile text stays text.",cost:3,costT:"Change a few files and click through again",folder:"stage2_frontend"},
+    {n:"Backend",make:"An API and the model behind it, with guards.",check:"It survives bad model output, and the key stays on the server.",cost:4,costT:"Change logic, then re-run every failure",folder:"stage3_backend, then stage5_guarded"},
+    {n:"Connect",make:"The screens talking to the backend.",check:"The full flow works, and no key is visible in the browser.",cost:5,costT:"First work out which side is wrong",folder:"stage4_connected"},
+    {n:"Deploy",make:"A public link.",check:"It works for someone who is not you.",cost:6,costT:"Real users are already affected",folder:"stage5_guarded"}
+  ];
+  var html=
+    '<div class="seg" id="e1S" style="margin-bottom:14px"></div>'+
+    '<div id="e1B" style="'+CARD8+'"></div>'+
+    '<div class="stats" id="e1Stats"></div>'+
+    '<div class="note">The same mistake gets more expensive at every stage. Each stage exists to catch it one step earlier.</div>';
+  var v=viz("Visualizer 1","The six stages",
+    "Click a stage. See what you produce, what you check, and what a mistake costs there.",html);
+  afterPara("Use the visualizer below. Click each stage",v);
+  var cur=0;
+  function render(){
+    seg8(v,"#e1S",S.map(function(x){return x.n;}),cur,function(i){cur=i;render();});
+    var x=S[cur], bars='';
+    for(var i=1;i<=6;i++) bars+='<span style="display:inline-block;width:26px;height:10px;margin-right:4px;border-radius:3px;background:'+(i<=x.cost?'var(--amber)':'var(--rule-2)')+'"></span>';
+    v.querySelector("#e1B").innerHTML=
+      '<div style="'+KICK8+'color:var(--accent)">'+esc8(x.n)+'</div>'+
+      '<div style="font-size:14px;line-height:1.6;color:var(--ink-2);margin-bottom:8px"><b style="color:var(--ink)">You produce.</b> '+esc8(x.make)+'</div>'+
+      '<div style="font-size:14px;line-height:1.6;color:var(--ink-2);margin-bottom:10px"><b style="color:var(--ink)">You check.</b> '+esc8(x.check)+'</div>'+
+      '<div style="font-size:12px;color:var(--ink-3);margin-bottom:4px">Cost of a mistake found here</div>'+bars;
+    v.querySelector("#e1Stats").innerHTML=
+      '<div class="stat"><div class="sl">If wrong here</div><div class="sv w" style="font-size:.95rem">'+esc8(x.costT)+'</div></div>'+
+      '<div class="stat"><div class="sl">Rescue folder</div><div class="sv" style="font-size:.95rem">'+esc8(x.folder)+'</div></div>';
+  }
+  render();
+})();
+
+/* ============================================================
+   VISUALIZER 2 - follow one answer, and where the key is
+   ============================================================ */
+(function(){
+  var S=[
+    {t:"You type an answer",where:"Browser",key:"No",d:"Your text sits in a text box. Nothing has left the page yet.",risk:"Text from a user is data. Show it with textContent, never as HTML."},
+    {t:"The browser sends it to your server",where:"Browser to server",key:"No",d:"A POST to /api/answer carries the session id and your answer. That is all.",risk:"The request must carry no key. Check the Network tab."},
+    {t:"The server adds it to the session",where:"Server memory",key:"Server only",d:"The answer is appended to the list of messages for this session, which lives in a Python dictionary.",risk:"Memory is lost when the server restarts."},
+    {t:"The server calls the model",where:"Server to model provider",key:"Server only",d:"The server sends the messages, with the API key in a request header. This is the one place the key travels.",risk:"The provider may be busy. Retry, then a friendly 503."},
+    {t:"The model replies",where:"Model provider to server",key:"Server only",d:"A piece of text comes back, and it may include the end word.",risk:"Never trust it. It can be late, wrapped, or the wrong shape."},
+    {t:"The server checks the reply",where:"Server",key:"Server only",d:"It counts the turns, looks for the end word, and applies the limit of six.",risk:"A limit held in code holds whatever the model said."},
+    {t:"The browser shows the reply",where:"Browser",key:"No",d:"The server returns the message, the turn number and a finished flag. The page shows the message as text.",risk:"The key has never been in the browser at any step."}
+  ];
+  var html=
+    '<div class="seg" style="margin-bottom:12px"><button id="e2Back">Back</button><button id="e2Next" class="on">Next step</button><button id="e2Reset">Reset</button></div>'+
+    '<div id="e2Out" style="'+CARD8+'"></div>'+
+    '<div class="stats" id="e2Stats"></div>'+
+    '<div class="note">The key exists in one place and travels in one hop. Every guard you build in Section 5 sits on this path.</div>';
+  var v=viz("Visualizer 2","Follow one answer through the app",
+    "Step through what happens after you press Send. At each step, see where the key is.",html);
+  afterPara("Use the visualizer below. Step through one answer",v);
+  var pos=0;
+  function render(){
+    var s=S[pos];
+    v.querySelector("#e2Out").innerHTML=
+      '<div style="'+KICK8+'color:var(--accent)">Step '+(pos+1)+' of '+S.length+'</div>'+
+      '<div style="font:600 15px var(--sans);color:var(--ink);margin-bottom:6px">'+esc8(s.t)+'</div>'+
+      '<div style="font-size:14px;line-height:1.6;color:var(--ink-2);margin-bottom:8px">'+esc8(s.d)+'</div>'+
+      '<div style="font-size:13px;color:var(--ink-3)"><b>What can go wrong.</b> '+esc8(s.risk)+'</div>';
+    v.querySelector("#e2Stats").innerHTML=
+      '<div class="stat"><div class="sl">Where</div><div class="sv" style="font-size:.95rem">'+esc8(s.where)+'</div></div>'+
+      '<div class="stat"><div class="sl">Key present here?</div><div class="sv'+(s.key==="No"?' a':' w')+'" style="font-size:.95rem">'+esc8(s.key)+'</div></div>';
+  }
+  v.querySelector("#e2Next").addEventListener("click",function(){pos=Math.min(pos+1,S.length-1);render();});
+  v.querySelector("#e2Back").addEventListener("click",function(){pos=Math.max(pos-1,0);render();});
+  v.querySelector("#e2Reset").addEventListener("click",function(){pos=0;render();});
+  render();
+})();
+
+/* ============================================================
+   VISUALIZER 3 - the four failures
+   ============================================================ */
+(function(){
+  var F=[
+    {n:"Fenced JSON",sc:"fences",
+      bad:{s:"500",t:"Internal Server Error. The report was fine, and the code could not read it."},
+      good:{s:"200",t:"A normal report. The server found the JSON inside the text.",g:"Find the first { and the last }"}},
+    {n:"Wrong shape",sc:"badfields",
+      bad:{s:"200",t:'A report with score "8/10" and no verdict goes straight to the user. Nothing warns you.'},
+      good:{s:"200 or 502",t:"The reply is checked. If invalid, the model is asked once more, with what was wrong. If it is still invalid: a clear 502.",g:"Validate with a model, retry once"}},
+    {n:"Never ends",sc:"neverends",
+      bad:{s:"200",t:"Still asking questions after ten answers. The interview has no end."},
+      good:{s:"200",t:"The interview is finished after answer six, whatever the model said.",g:"A turn limit counted on the server"}},
+    {n:"Busy model",sc:"ratelimit",
+      bad:{s:"500",t:"The first call is refused, so the user sees an error. A second try would have worked."},
+      good:{s:"200 or 503",t:"The server tries again after a short pause. If it is still busy: a friendly 503 message.",g:"Retry with a pause, then a clear message"}}
+  ];
+  var html=
+    '<div class="ctl two">'+
+      '<div><label>Failure</label><div class="seg" id="e3F"></div></div>'+
+      '<div><label>Backend</label><div class="seg" id="e3B"></div></div>'+
+    '</div>'+
+    '<div id="e3Out" style="'+CARD8+'"></div>'+
+    '<div class="stats" id="e3Stats"></div>'+
+    '<div class="note">Three of these four look like errors. One does not: the wrong-shape report returns 200 and looks fine. That is the one to fear.</div>';
+  var v=viz("Visualizer 3","Four failures, with and without the guard",
+    "Pick a failure and a backend. See what the user ends up with.",html);
+  afterPara("Use the visualizer below. Pick a failure",v);
+  var f=0,b=0;
+  function render(){
+    seg8(v,"#e3F",F.map(function(x){return x.n;}),f,function(i){f=i;render();});
+    seg8(v,"#e3B",["Unguarded","Guarded"],b,function(i){b=i;render();});
+    var x=F[f], r=b===0?x.bad:x.good;
+    v.querySelector("#e3Out").innerHTML=
+      '<div style="'+KICK8+'color:'+(b===0?'var(--amber)':'var(--accent)')+'">'+(b===0?'Unguarded backend':'Guarded backend')+'</div>'+
+      '<div style="font-size:13px;color:var(--ink-3);margin-bottom:6px">Stand-in scenario: <code>'+esc8(x.sc)+'</code></div>'+
+      '<div style="font-size:14px;line-height:1.6;color:var(--ink-2)">'+esc8(r.t)+'</div>';
+    v.querySelector("#e3Stats").innerHTML=
+      '<div class="stat"><div class="sl">Response</div><div class="sv'+(b===0?' w':' a')+'" style="font-size:.95rem">'+esc8(r.s)+'</div></div>'+
+      '<div class="stat"><div class="sl">The guard</div><div class="sv" style="font-size:.95rem">'+(b===0?'None':esc8(x.good.g))+'</div></div>';
+  }
+  render();
+})();
+
+/* ============================================================
+   VISUALIZER 4 - who ends the interview
+   ============================================================ */
+(function(){
+  var html=
+    '<div class="ctl two">'+
+      '<div><label>Model ends it after answer <span class="v" id="e4Mv"></span></label><input type="range" id="e4M" min="1" max="13" value="13"></div>'+
+      '<div><label>Server limit <span class="v" id="e4Lv"></span></label><input type="range" id="e4L" min="0" max="10" value="6"></div>'+
+    '</div>'+
+    '<div style="font-size:12.5px;color:var(--ink-3);margin-bottom:6px">Move the first slider to the far right for a model that never ends it. Move the second to 0 for no server limit.</div>'+
+    '<div id="e4Row" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px"></div>'+
+    '<div class="stats" id="e4Stats"></div>'+
+    '<div class="note" id="e4Note"></div>';
+  var v=viz("Visualizer 4","Who ends the interview?",
+    "Set when the model would end it, and what the server's limit is. See which one wins.",html);
+  afterPara("Use the visualizer below. Set when the model ends",v);
+  var M=v.querySelector("#e4M"),L=v.querySelector("#e4L");
+  function render(){
+    var m=+M.value, l=+L.value, never=m>=13, noCap=l===0;
+    v.querySelector("#e4Mv").textContent=never?"never":m;
+    v.querySelector("#e4Lv").textContent=noCap?"none":l;
+    var end=null,by="Nobody";
+    if(!never&&(noCap||m<=l)){end=m;by="The model";}
+    else if(!noCap){end=l;by="The server limit";}
+    var show=12, h='';
+    for(var i=1;i<=show;i++){
+      var on=end===null||i<=end, last=end!==null&&i===end;
+      h+='<div style="min-width:34px;text-align:center;padding:7px 6px;border-radius:7px;font:600 12.5px var(--mono);border:1px solid '+(last?'var(--accent)':'var(--rule-2)')+';'+
+        (on?'background:var(--accent-soft);color:var(--accent)':'background:transparent;color:var(--ink-3);opacity:.5')+'">'+i+'</div>';
+    }
+    v.querySelector("#e4Row").innerHTML=h;
+    v.querySelector("#e4Stats").innerHTML=
+      '<div class="stat"><div class="sl">Ends after answer</div><div class="sv'+(end===null?' w':' a')+'">'+(end===null?'never':end)+'</div></div>'+
+      '<div class="stat"><div class="sl">Ended by</div><div class="sv'+(end===null?' w':'')+'" style="font-size:.95rem">'+by+'</div></div>'+
+      '<div class="stat"><div class="sl">Model calls paid for</div><div class="sv">'+(end===null?'12 and counting':end+1)+'</div></div>';
+    v.querySelector("#e4Note").textContent=end===null
+      ?"With no limit and a model that never ends it, the interview runs for ever, and every answer costs a model call. A line in the prompt cannot prevent this."
+      :(by==="The model"
+        ?"The model ended it before the limit, so the limit never fired. A guard that does not fire costs nothing."
+        :"The model would not stop, so the server did. The limit is code the model cannot skip.");
+  }
+  [M,L].forEach(function(el){el.addEventListener("input",render);});
+  render();
+})();
+
+/* ============================================================
+   VISUALIZER 5 - sessions in memory
+   ============================================================ */
+(function(){
+  var html=
+    '<div class="seg" style="margin-bottom:12px">'+
+      '<button id="e5Start" class="on">Start an interview</button>'+
+      '<button id="e5Send">Send an answer</button>'+
+      '<button id="e5Restart">Restart the server</button>'+
+    '</div>'+
+    '<div class="ctl two">'+
+      '<div id="e5Br" style="'+CARD8+'"></div>'+
+      '<div id="e5Sv" style="'+CARD8+'"></div>'+
+    '</div>'+
+    '<div class="stats" id="e5Stats"></div>'+
+    '<div class="note" id="e5Note"></div>';
+  var v=viz("Visualizer 5","What a restart does to a session",
+    "Start an interview, send an answer, then restart the server, and send another.",html);
+  afterPara("Use the visualizer below. Start an interview, restart the server",v);
+  var sid=null, serverHas=false, answers=0, banner="", n=0;
+  function render(){
+    v.querySelector("#e5Br").innerHTML=
+      '<div style="'+KICK8+'color:var(--ink-3)">Browser</div>'+
+      '<div style="font-size:13.5px;color:var(--ink-2)">Session id: <code>'+(sid||'none')+'</code></div>'+
+      '<div style="font-size:13.5px;color:var(--ink-2)">Answers shown: '+answers+'</div>'+
+      (banner?'<div style="margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--rose-soft,#fbeae3);color:var(--rose);font-size:13px">'+esc8(banner)+'</div>':'');
+    v.querySelector("#e5Sv").innerHTML=
+      '<div style="'+KICK8+'color:var(--ink-3)">Server memory</div>'+
+      '<div style="font:500 13px var(--mono);color:var(--ink)">'+(serverHas?'{ "'+sid+'": '+answers+' answers }':'{ }')+'</div>';
+    v.querySelector("#e5Stats").innerHTML=
+      '<div class="stat"><div class="sl">Server knows the session?</div><div class="sv'+(serverHas?' a':' w')+'" style="font-size:.95rem">'+(serverHas?'Yes':'No')+'</div></div>'+
+      '<div class="stat"><div class="sl">Browser still has the id?</div><div class="sv" style="font-size:.95rem">'+(sid?'Yes':'No')+'</div></div>';
+    v.querySelector("#e5Note").textContent=
+      !sid?"No interview yet."
+      :(!serverHas?"The browser kept the session id, but the server's memory was wiped by the restart. The next answer cannot be matched to anything."
+      :"The interview lives in the server's memory. The browser holds only the id.");
+  }
+  v.querySelector("#e5Start").addEventListener("click",function(){n++;sid="s"+n+"a9f";serverHas=true;answers=0;banner="";render();});
+  v.querySelector("#e5Send").addEventListener("click",function(){
+    if(!sid){banner="";render();return;}
+    if(serverHas){answers++;banner="";}
+    else{banner="That interview was not found. Please start again.";}
+    render();});
+  v.querySelector("#e5Restart").addEventListener("click",function(){serverHas=false;banner="";render();});
+  render();
+})();
+
+/* ============================================================
+   VISUALIZER 6 - self-grading with the rubric
+   ============================================================ */
+(function(){
+  var C=[
+    {n:"Works end to end",w:25},{n:"Spec and plan",w:15},{n:"AI behaviour and guards",w:20},
+    {n:"Security",w:15},{n:"Process",w:15},{n:"Demo and reflection",w:10}
+  ];
+  var L=[{n:"Strong",m:1},{n:"Meets",m:.75},{n:"Partial",m:.4},{n:"Missing",m:0}];
+  var pick=C.map(function(){return 1;});
+  var html=
+    '<div id="e6T" style="display:grid;gap:12px;margin-bottom:14px"></div>'+
+    '<div class="stats" id="e6Stats"></div>'+
+    '<div class="note" id="e6Note"></div>';
+  var v=viz("Visualizer 6","Grade your own capstone",
+    "Pick a level for each criterion. See your weighted score, and where the points went.",html);
+  afterPara("Use the visualizer below. Pick a level for each criterion",v);
+  function render(){
+    var tot=0,lost=[];
+    v.querySelector("#e6T").innerHTML=C.map(function(c,i){
+      return '<div><div style="font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px">'+esc8(c.n)+' ('+c.w+')</div><div class="seg" data-i="'+i+'"></div></div>';
+    }).join("");
+    C.forEach(function(c,i){
+      var root=v.querySelectorAll("#e6T .seg")[i];
+      root.innerHTML=L.map(function(l,j){return '<button data-j="'+j+'"'+(pick[i]===j?' class="on"':'')+'>'+l.n+'</button>';}).join("");
+      Array.prototype.slice.call(root.querySelectorAll("button")).forEach(function(b){
+        b.addEventListener("click",function(){pick[i]=+b.dataset.j;render();});
+      });
+      var pts=c.w*L[pick[i]].m; tot+=pts; if(c.w-pts>0) lost.push({n:c.n,d:c.w-pts});
+    });
+    lost.sort(function(a,b){return b.d-a.d;});
+    v.querySelector("#e6Stats").innerHTML=
+      '<div class="stat"><div class="sl">Score</div><div class="sv a">'+(Math.round(tot*10)/10)+' / 100</div></div>'+
+      '<div class="stat"><div class="sl">Biggest gap</div><div class="sv'+(lost.length?' w':' a')+'" style="font-size:.95rem">'+(lost.length?esc8(lost[0].n)+' (-'+(Math.round(lost[0].d*10)/10)+')':'None')+'</div></div>';
+    v.querySelector("#e6Note").textContent=lost.length
+      ?"Strong earns the full weight, Meets 75 percent, Partial 40 percent, Missing nothing. Fix the biggest gap first. It is usually the cheapest way to add points."
+      :"Every criterion is Strong. Check that you can show the evidence for each one.";
+  }
+  render();
+})();
+/* ============================================================
+   5. table of contents and scroll state
+   ============================================================ */
+(function(){
+  var hs=Array.prototype.slice.call(host.querySelectorAll("h2"));
+  var toc=document.getElementById("toc");
+
+  hs.forEach(function(h,i){
+    if(!h.id) h.id="s"+i;
+    var label=h.dataset.label||h.textContent.trim();
+    var mins=h.dataset.mins||"";
+    var a=document.createElement("a");
+    a.href="#"+h.id;
+    a.innerHTML=label+(mins?'<span class="mins">'+mins+'m</span>':'');
+    toc.appendChild(a);
+  });
+
+  var links=Array.prototype.slice.call(toc.querySelectorAll("a"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        links.forEach(function(l){
+          l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id);
+        });
+      });
+    },{rootMargin:"-10% 0px -80% 0px"});
+    hs.forEach(function(h){io.observe(h);});
+  }
+})();
+
+})();
+</script>
+</body>
+</html>
